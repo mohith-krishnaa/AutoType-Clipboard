@@ -17,7 +17,7 @@ Loop, Parse, text
     else
         SendRaw %ch%
 
-    Sleep, 40    ; Change this to your preferred speed
+    Sleep, 400   ; Change this to your preferred speed
 }
 return
 
