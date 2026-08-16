@@ -8,10 +8,19 @@ Useful when an application or environment needs simulated keyboard input while p
 
 - Types clipboard text character-by-character
 - Preserves line breaks
-- Preserves indentation
+- Preserves tab indentation
 - Configurable typing delay
 - Emergency exit hotkey
-- Works with editors and terminal applications that accept keyboard input
+- Uses `SendRaw` for literal character input
+
+## Script
+
+The repository currently contains AutoHotkey scripts for different typing use cases:
+
+- `java.ahk`
+- `python.ahk`
+
+The scripts use the same `Ctrl + Shift + V` trigger pattern. Choose the script you need and run it with AutoHotkey.
 
 ## Hotkeys
 
@@ -23,38 +32,52 @@ Useful when an application or environment needs simulated keyboard input while p
 ## Installation
 
 1. Install [AutoHotkey](https://www.autohotkey.com/).
-2. Download or clone this repository.
-3. Run `AutoType.ahk`.
-4. Copy the text you want to type.
-5. Press `Ctrl + Shift + V` in the target application.
+2. Clone or download this repository.
+3. Choose `java.ahk` or `python.ahk`.
+4. Run the selected `.ahk` script.
+5. Copy the text you want to type.
+6. Press `Ctrl + Shift + V` in the target application.
 
 ## Configure typing speed
 
-The delay between typed characters can be changed in the script.
+The typing delay is defined in each script. For example, `java.ahk` currently uses:
 
 ```ahk
-Sleep, 40
+Sleep, 400
 ```
 
-Approximate examples:
+This is approximately 400 ms between characters. Lower values type faster; higher values type more slowly.
 
-| Delay | Behavior |
-|---:|---|
-| `10` ms | Fast |
-| `40` ms | Normal |
-| `100` ms | Slow |
-| `300` ms | Very slow |
+## How it works
+
+```text
+Clipboard
+   ↓
+ClipWait
+   ↓
+Read clipboard text
+   ↓
+Process characters
+   ├── Newline → Enter
+   ├── Tab     → Tab
+   └── Other   → SendRaw
+   ↓
+Delay
+   ↓
+Next character
+```
 
 ## Compatibility
 
-The utility is intended for Windows with AutoHotkey and can be useful with applications such as VS Code, Notepad++, PowerShell, Command Prompt, and browser-based editors. Actual behavior depends on how the target application handles simulated keyboard input.
+Designed for Windows with AutoHotkey. Actual behavior depends on how the target application handles simulated keyboard input.
 
 ## Limitations
 
-- It requires AutoHotkey.
-- Typing large clipboard contents can take significant time.
+- Requires AutoHotkey.
+- Large clipboard contents can take a long time because text is typed character-by-character.
 - Some applications may block or interpret simulated keyboard input differently.
 - The script operates on the current clipboard contents, so review what is copied before triggering it.
+- The configured delay can make long text intentionally slow to enter.
 
 ## License
 
